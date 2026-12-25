@@ -1,0 +1,11 @@
+{
+    "trug_pickup": {
+        "subtitle": "subtitles.testmod.trug_pickup",
+        "sounds": [
+            {
+                "name": "minecraft:entity.item.pickup",
+                "type": "event"
+            }
+        ]
+    }
+}

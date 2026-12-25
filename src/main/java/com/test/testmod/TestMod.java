@@ -2,15 +2,19 @@ package com.test.testmod;
 
 import java.util.function.Supplier;
 
+import com.test.testmod.BlockEntities.TrugBlockEntity;
 import com.test.testmod.Blocks.TrugBlock;
 
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -52,12 +56,22 @@ public class TestMod {
             .sound(SoundType.BAMBOO_WOOD)
     );
 
+    public static final Supplier<BlockEntityType<TrugBlockEntity>> TRUG_BLOCK_ENTITY = Registers.BLOCK_ENTITIES.register(
+        "trug_block_entity",
+        () -> BlockEntityType.Builder.of(
+            TrugBlockEntity::new,
+            TRUG_BLOCK.get()
+        )
+        .build(null)
+    );
+
     public static final Supplier<BlockItem> EXAMPLE_BLOCK_ITEM = Registers.ITEMS.registerSimpleBlockItem(EXAMPLE_BLOCK);
     public static final Supplier<BlockItem> TRUG_BLOCK_ITEM = Registers.ITEMS.registerSimpleBlockItem(TRUG_BLOCK);
-    // public static final Supplier<BlockItem> TRUG_BLOCK_ITEM = Registers.ITEMS.register(
-    //     "trug",
-    //     () -> new TrugItem(TRUG_BLOCK.get(), new Item.Properties())
-    // );
+
+    public static final Holder<SoundEvent> TRUG_PICKUP_SOUND_EVENT = Registers.SOUND_EVENTS.register(
+        "trug_pickup",
+        SoundEvent::createVariableRangeEvent
+    );
 
     public static final Supplier<CreativeModeTab> EXAMPLE_TAB = Registers.CREATIVE_MODE_TABS.register("example", () -> CreativeModeTab.builder()
         .title(Component.translatable("itemGroup." + TestMod.MOD_ID + ".example"))
