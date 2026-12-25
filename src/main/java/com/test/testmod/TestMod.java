@@ -2,42 +2,64 @@ package com.test.testmod;
 
 import java.util.function.Supplier;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.test.testmod.Blocks.TrugBlock;
+
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 @Mod("testmod")
 public class TestMod {
     public static final String MOD_ID = "testmod";
 
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(
-        TestMod.MOD_ID
-    );
-
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(
-        BuiltInRegistries.CREATIVE_MODE_TAB,
-        TestMod.MOD_ID
-    );
-
-    public static final Supplier<Item> EXAMPLE_ITEM = ITEMS.registerItem(
+    public static final Supplier<Item> EXAMPLE_ITEM = Registers.ITEMS.registerItem(
         "example_item",
         Item::new,
         new Item.Properties()
     );
 
-    public static final Supplier<Item> EXAMPLE_ITEM_TWO = ITEMS.registerItem(
+    public static final Supplier<Item> EXAMPLE_ITEM_TWO = Registers.ITEMS.registerItem(
         "example_item_click",
         UsableItem::new,
         new Item.Properties()
     );
 
-    public static final Supplier<CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example", () -> CreativeModeTab.builder()
+    public static final DeferredBlock<Block> EXAMPLE_BLOCK = Registers.BLOCKS.registerBlock(
+        "example_block",
+        Block::new,
+        BlockBehaviour.Properties.of()
+            .destroyTime(2.0f)
+            .explosionResistance(10.0f)
+            .sound(SoundType.GRAVEL)
+            .lightLevel(state -> 7)
+    );
+
+    public static final DeferredBlock<Block> TRUG_BLOCK = Registers.BLOCKS.registerBlock(
+        "trug",
+        TrugBlock::new,
+        BlockBehaviour.Properties.of()
+            .destroyTime(2.0f)
+            .explosionResistance(10.0f)
+            .sound(SoundType.BAMBOO_WOOD)
+    );
+
+    public static final Supplier<BlockItem> EXAMPLE_BLOCK_ITEM = Registers.ITEMS.registerSimpleBlockItem(EXAMPLE_BLOCK);
+    public static final Supplier<BlockItem> TRUG_BLOCK_ITEM = Registers.ITEMS.registerSimpleBlockItem(TRUG_BLOCK);
+    // public static final Supplier<BlockItem> TRUG_BLOCK_ITEM = Registers.ITEMS.register(
+    //     "trug",
+    //     () -> new TrugItem(TRUG_BLOCK.get(), new Item.Properties())
+    // );
+
+    public static final Supplier<CreativeModeTab> EXAMPLE_TAB = Registers.CREATIVE_MODE_TABS.register("example", () -> CreativeModeTab.builder()
         .title(Component.translatable("itemGroup." + TestMod.MOD_ID + ".example"))
         .icon(() -> new ItemStack(EXAMPLE_ITEM.get()))
         .displayItems((params, output) -> {
@@ -48,7 +70,6 @@ public class TestMod {
 );
     
     public TestMod(IEventBus modBus, ModContainer container) {
-        ITEMS.register(modBus);
-        CREATIVE_MODE_TABS.register(modBus);
+        Registers.register(modBus);
     }
 }
