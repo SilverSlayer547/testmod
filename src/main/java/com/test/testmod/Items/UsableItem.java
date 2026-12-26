@@ -1,4 +1,4 @@
-package com.test.testmod;
+package com.test.testmod.Items;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;

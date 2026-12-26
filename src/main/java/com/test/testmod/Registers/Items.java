@@ -1,0 +1,44 @@
+package com.test.testmod.Registers;
+
+import java.util.function.Supplier;
+
+import com.test.testmod.TestMod;
+import com.test.testmod.Items.SyringeItem;
+import com.test.testmod.Items.UsableItem;
+
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class Items {
+    public static final DeferredRegister.Items REGISTER = DeferredRegister.createItems(
+        TestMod.MOD_ID
+    );
+
+    // Items
+    public static final Supplier<Item> EXAMPLE = REGISTER.registerItem(
+        "example_item",
+        Item::new,
+        new Item.Properties()
+    );
+
+    public static final Supplier<Item> EXAMPLE_TWO = REGISTER.registerItem(
+        "example_item_click",
+        UsableItem::new,
+        new Item.Properties()
+    );
+
+    public static final Supplier<Item> SYRINGE = REGISTER.register(
+        "syringe",
+        () -> new SyringeItem(
+            new Item.Properties()
+                .component(DataComponents.FLUID_AMOUNT.get(), 0.0f)
+                .component(DataComponents.FLUID_CAPACITY.get(), 250.0f)
+                .stacksTo(64)
+        )   
+    );
+
+    // Block Items
+    public static final Supplier<BlockItem> EXAMPLE_BLOCK_ITEM = REGISTER.registerSimpleBlockItem(Blocks.EXAMPLE);
+    public static final Supplier<BlockItem> TRUG = REGISTER.registerSimpleBlockItem(Blocks.TRUG);
+}

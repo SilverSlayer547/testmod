@@ -2,8 +2,8 @@ package com.test.testmod.Blocks;
 
 import javax.annotation.Nullable;
 
-import com.test.testmod.TestMod;
 import com.test.testmod.BlockEntities.TrugBlockEntity;
+import com.test.testmod.Registers.SoundEvents;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -99,7 +99,7 @@ public class TrugBlock extends Block implements EntityBlock {
             player.getInventory().placeItemBackInInventory(new ItemStack(this.asItem()));
 
             // Play sound
-            level.playSound(player, pos, TestMod.TRUG_PICKUP_SOUND_EVENT.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(player, pos, SoundEvents.TRUG_PICKUP.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
 
             return InteractionResult.SUCCESS_NO_ITEM_USED;
         } else {

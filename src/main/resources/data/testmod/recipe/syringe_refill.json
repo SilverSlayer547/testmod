@@ -1,0 +1,25 @@
+{
+    "type": "testmod:syringe_refill",
+    "refills": [
+        {
+            "ingredient": {
+                "item": "minecraft:ice"
+            },
+            "amount": 50.0
+        },
+
+        {
+            "ingredient": {
+                "item": "minecraft:packed_ice"
+            },
+            "amount": 83.0
+        },
+
+        {
+            "ingredient": {
+                "item": "minecraft:blue_ice"
+            },
+            "amount": 250.0
+        }
+    ]
+}
