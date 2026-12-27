@@ -56,7 +56,11 @@ public class SubstanceStack {
         if (!(obj instanceof SubstanceStack other)) return false;
 
         // If yes, do what want, me am caveman
-        return substance.equals(other.substance);
+        return substance.equals(other.getSubstance()) && amount == other.getAmount();
+    }
+
+    public boolean equalSubstances(SubstanceStack other) {
+        return substance.equals(other.getSubstance());
     }
 
     @Override

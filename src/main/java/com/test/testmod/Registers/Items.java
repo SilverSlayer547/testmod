@@ -3,6 +3,7 @@ package com.test.testmod.Registers;
 import java.util.function.Supplier;
 
 import com.test.testmod.TestMod;
+import com.test.testmod.Abstract.SubstanceMixture;
 import com.test.testmod.Items.SyringeItem;
 import com.test.testmod.Items.UsableItem;
 
@@ -32,7 +33,7 @@ public class Items {
         "syringe",
         () -> new SyringeItem(
             new Item.Properties()
-                .component(DataComponents.FLUID_AMOUNT.get(), 0.0f)
+                .component(DataComponents.CONTENTS.get(), SubstanceMixture.TEST_MIXTURE)
                 .component(DataComponents.FLUID_CAPACITY.get(), 250.0f)
                 .stacksTo(64)
         )   

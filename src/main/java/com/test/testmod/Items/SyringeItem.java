@@ -1,7 +1,9 @@
 package com.test.testmod.Items;
 
 import com.test.testmod.TestMod;
+import com.test.testmod.Abstract.SubstanceMixture;
 import com.test.testmod.Registers.DataComponents;
+import com.test.testmod.Registers.Substances;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -25,16 +27,33 @@ public class SyringeItem extends Item {
     }
 
     // Helpers
-    public static float getFluidAmount(ItemStack stack) {
-        return (float)stack.getOrDefault(DataComponents.FLUID_AMOUNT.get(), 0.0f);
+    public static SubstanceMixture getContents(ItemStack stack) {
+        return stack.getOrDefault(
+            DataComponents.CONTENTS.get(),
+            SubstanceMixture.EMPTY
+        );
     }
 
-    public static float getFluidCapacity(ItemStack stack) {
+    public static void setContents(ItemStack stack, SubstanceMixture newContents) {
+        // Edge-case to empty contents
+        if (newContents == null || newContents == SubstanceMixture.EMPTY) {
+            stack.remove(DataComponents.CONTENTS.get());
+            return;
+        }
+
+        stack.set(DataComponents.CONTENTS.get(), newContents);
+    }
+
+    public static float getTotalAmount(ItemStack stack) {
+        return getContents(stack).getTotalAmount();
+    }
+
+    public static float getCapacity(ItemStack stack) {
         return (float)stack.getOrDefault(DataComponents.FLUID_CAPACITY.get(), 250.0f);
     }
 
     public static boolean isEmpty(ItemStack stack) {
-        return getFluidAmount(stack) <= 0.0f;
+        return getContents(stack).isEmpty();
     }
     
     public static boolean canInject(ItemStack stack) {
@@ -42,11 +61,12 @@ public class SyringeItem extends Item {
     }
 
     protected static float amountRemovedPerTick(ItemStack stack) {
-        return getFluidCapacity(stack) / MAX_USE_TIME;
+        return getCapacity(stack) / MAX_USE_TIME;
     }
 
+    @Deprecated
     public static void setAmountClamped(ItemStack stack, float newAmount) {
-        stack.set(DataComponents.FLUID_AMOUNT.get(), Mth.clamp(newAmount, 0.0f, getFluidCapacity(stack)));
+        stack.set(DataComponents.FLUID_AMOUNT.get(), Mth.clamp(newAmount, 0.0f, getCapacity(stack)));
     }
 
     // Methods
@@ -71,7 +91,7 @@ public class SyringeItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return (int)(13 * (getFluidAmount(stack) / getFluidCapacity(stack)));
+        return (int)(13 * (getTotalAmount(stack) / getCapacity(stack)));
     }
 
     @Override
@@ -111,10 +131,11 @@ public class SyringeItem extends Item {
         if (level.isClientSide()) return;
 
         //livingEntity.sendSystemMessage(Component.literal("SHCK!"));
-        float amountLeft = getFluidAmount(stack); // If the component doesn't exist, fallback to 0
-        setAmountClamped(stack, amountLeft - amountRemovedPerTick(stack));
+        float amountLeft = getTotalAmount(stack);
 
-        livingEntity.sendSystemMessage(Component.literal((amountLeft / getFluidCapacity(stack) * 100.0f) + "%"));
+        setContents(stack, getContents(stack).removeProportional(Math.min(amountRemovedPerTick(stack), getTotalAmount(stack))));
+
+        livingEntity.sendSystemMessage(Component.literal((amountLeft / getCapacity(stack) * 100.0f) + "%"));
 
         if (!canInject(stack)) {
             livingEntity.stopUsingItem();

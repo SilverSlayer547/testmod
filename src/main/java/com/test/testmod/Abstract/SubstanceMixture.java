@@ -2,9 +2,11 @@ package com.test.testmod.Abstract;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.test.testmod.Registers.Substances;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -12,6 +14,11 @@ import net.minecraft.network.codec.StreamCodec;
 
 public class SubstanceMixture {
     public static final SubstanceMixture EMPTY = new SubstanceMixture();
+    public static final SubstanceMixture TEST_MIXTURE = new SubstanceMixture(List.of(
+        new SubstanceStack(Substances.WATER, 100.0f),
+        new SubstanceStack(Substances.LAVA, 25.0f),
+        new SubstanceStack(Substances.MILK, 50.0f)
+    ));
     
     private final List<SubstanceStack> contents;
 
@@ -64,7 +71,7 @@ public class SubstanceMixture {
             SubstanceStack existing = newContents.get(i);
 
             // If a match is found, combine and return
-            if (existing.equals(stack)) {
+            if (existing.equalSubstances(stack)) {
                 newContents.set(i, existing.copyWithAmount(existing.getAmount() + stack.getAmount()));
                 return new SubstanceMixture(newContents);
             }
@@ -82,7 +89,7 @@ public class SubstanceMixture {
         for (int i = 0; i < newContents.size(); i++) {
             SubstanceStack existing = newContents.get(i);
 
-            if (existing.equals(stack)) {
+            if (existing.equalSubstances(stack)) {
                 newContents.remove(i);
                 return new SubstanceMixture(newContents);
             }
@@ -97,7 +104,7 @@ public class SubstanceMixture {
         for (int i = 0; i < newContents.size(); i++) {
             SubstanceStack existing = newContents.get(i);
 
-            if (existing.equals(stack)) {
+            if (existing.equalSubstances(stack)) {
                 if (existing.getAmount() < amount) {
                     newContents.remove(i);
                 } else {
@@ -133,6 +140,23 @@ public class SubstanceMixture {
         return getProportionalAmount(
             getTotalAmount() - amount
         );
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        // If itself, yes itself
+        if (this == obj) return true;
+
+        // If not substance mixture, why are you checking if it is yes?
+        if (!(obj instanceof SubstanceMixture other)) return false;
+
+        // If yes, do what want, me am caveman
+        return getContents().equals(other.getContents());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getContents());
     }
 
 

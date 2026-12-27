@@ -1,13 +1,13 @@
 package com.test.testmod.Registers;
 
-import java.util.function.Supplier;
-
 import com.test.testmod.TestMod;
 import com.test.testmod.Abstract.Substance;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegistryBuilder;
@@ -18,19 +18,30 @@ public class Substances {
     );
     public static final Registry<Substance> REGISTRY = new RegistryBuilder<>(KEY).sync(true).create();
 
+    @SubscribeEvent
     public static void createRegistry(NewRegistryEvent event) {
         event.register(REGISTRY);
     }
 
 
     public static final DeferredRegister<Substance> REGISTER = DeferredRegister.create(
-        REGISTRY,
+        KEY,
         TestMod.MOD_ID
     );
 
     
-    public static final Supplier<Substance> EXAMPLE = REGISTER.register(
-        "example",
-        () -> new Substance(0xFF55AA)
+    public static final Holder<Substance> WATER = REGISTER.register(
+        "water",
+        () -> new Substance(0x3F76E4)
+    );
+
+    public static final Holder<Substance> LAVA = REGISTER.register(
+        "lava",
+        () -> new Substance(0xFE432A)
+    );
+
+    public static final Holder<Substance> MILK = REGISTER.register(
+        "milk",
+        () -> new Substance(0xFDFFF5)
     );
 }
