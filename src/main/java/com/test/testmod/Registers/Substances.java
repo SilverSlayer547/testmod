@@ -2,11 +2,15 @@ package com.test.testmod.Registers;
 
 import com.test.testmod.TestMod;
 import com.test.testmod.Abstract.Substance;
+import com.test.testmod.SubstanceEffects.MilkSubstanceEffect;
+import com.test.testmod.SubstanceEffects.PotionSubstanceEffect;
+import com.test.testmod.Substances.PotionSubstance;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffects;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
@@ -37,12 +41,12 @@ public class Substances {
 
     public static final Holder<Substance> LAVA = REGISTER.register(
         "lava",
-        () -> new Substance(0xFE432A)
+        () -> new Substance(0xFE432A, new PotionSubstanceEffect(MobEffects.FIRE_RESISTANCE, (250.0f / (60.f * 20.0f)), 0))
     );
 
     public static final Holder<Substance> MILK = REGISTER.register(
         "milk",
-        () -> new Substance(0xFDFFF5)
+        () -> new Substance(0xFDFFF5, new MilkSubstanceEffect())
     );
 
     public static final Holder<Substance> PURE_RED = REGISTER.register(
@@ -58,5 +62,10 @@ public class Substances {
     public static final Holder<Substance> PURE_BLUE = REGISTER.register(
         "pure_blue",
         () -> new Substance(0x0000FF)
+    );
+
+    public static final Holder<Substance> POTION = REGISTER.register(
+        "potion",
+        () -> new PotionSubstance()
     );
 }

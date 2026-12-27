@@ -189,7 +189,7 @@ public class SubstanceMixture {
 
     public static final Codec<SubstanceMixture> CODEC = RecordCodecBuilder.create(instance ->
         instance.group(
-            Codec.list(SubstanceStack.CODEC).fieldOf("contents")
+            Codec.list(SubstanceStack.CODEC).fieldOf("mixture")
             .forGetter(SubstanceMixture::getContents)
 
         ).apply(instance, SubstanceMixture::new)

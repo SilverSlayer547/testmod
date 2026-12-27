@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.test.testmod.Registers.Substances;
 
 import net.minecraft.core.Holder;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -15,15 +16,24 @@ import net.minecraft.resources.RegistryFixedCodec;
 public class SubstanceStack {
     public final Holder<Substance> substance;
     public final float amount;
+    public final CompoundTag data;
+
+    public SubstanceStack(Holder<Substance> substance, float amount, CompoundTag data) {
+        this.substance = substance;
+        this.amount = amount;
+        this.data = data.copy();
+    }
 
     public SubstanceStack(Holder<Substance> substance, float amount) {
         this.substance = substance;
         this.amount = amount;
+        this.data = new CompoundTag();
     }
 
     public SubstanceStack(Holder<Substance> substance) {
         this.substance = substance;
         this.amount = 1.0f;
+        this.data = new CompoundTag();
     }
 
     public Holder<Substance> getSubstance() {
@@ -34,12 +44,16 @@ public class SubstanceStack {
         return amount;
     }
 
+    public CompoundTag getData() {
+        return data;
+    }
+
     public SubstanceStack copy() {
-        return new SubstanceStack(substance, amount);
+        return new SubstanceStack(substance, amount, data);
     }
 
     public SubstanceStack copyWithAmount(float newAmount) {
-        return new SubstanceStack(substance, newAmount);
+        return new SubstanceStack(substance, newAmount, data);
     }
 
 
@@ -56,16 +70,16 @@ public class SubstanceStack {
         if (!(obj instanceof SubstanceStack other)) return false;
 
         // If yes, do what want, me am caveman
-        return substance.equals(other.getSubstance()) && amount == other.getAmount();
+        return substance.equals(other.getSubstance()) && amount == other.getAmount() && data.equals(other.getData());
     }
 
     public boolean equalSubstances(SubstanceStack other) {
-        return substance.equals(other.getSubstance());
+        return substance.equals(other.getSubstance()) && data.equals(other.getData());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(substance, amount);
+        return Objects.hash(substance, amount, data);
     }
 
 
@@ -77,7 +91,11 @@ public class SubstanceStack {
 
             Codec.FLOAT
                 .fieldOf("amount")
-                .forGetter(SubstanceStack::getAmount)
+                .forGetter(SubstanceStack::getAmount),
+            
+            CompoundTag.CODEC
+                .fieldOf("data")
+                .forGetter(SubstanceStack::getData)
 
         ).apply(instance, SubstanceStack::new)
     );
@@ -88,6 +106,9 @@ public class SubstanceStack {
 
         ByteBufCodecs.FLOAT,
         SubstanceStack::getAmount,
+
+        ByteBufCodecs.COMPOUND_TAG,
+        SubstanceStack::getData,
 
         SubstanceStack::new
     );

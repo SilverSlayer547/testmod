@@ -6,7 +6,7 @@ import java.util.List;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.test.testmod.Abstract.SubstanceStack;
+import com.test.testmod.Abstract.RefillHandler;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -21,8 +21,8 @@ public class SyringeRefillRecipeSerializer implements RecipeSerializer<SyringeRe
             Ingredient.CODEC.fieldOf("ingredient")
                 .forGetter(SyringeRefillRecipe.RefillEntry::ingredient),
 
-            SubstanceStack.CODEC.fieldOf("substance_stack")
-                .forGetter(SyringeRefillRecipe.RefillEntry::stack)
+            RefillHandler.CODEC.fieldOf("handler")
+                .forGetter(SyringeRefillRecipe.RefillEntry::handler)
             
         ).apply(instance, SyringeRefillRecipe.RefillEntry::new)
     );
@@ -42,8 +42,8 @@ public class SyringeRefillRecipeSerializer implements RecipeSerializer<SyringeRe
             Ingredient.CONTENTS_STREAM_CODEC,
             SyringeRefillRecipe.RefillEntry::ingredient,
 
-            SubstanceStack.STREAM_CODEC,
-            SyringeRefillRecipe.RefillEntry::stack,
+            RefillHandler.STREAM_CODEC,
+            SyringeRefillRecipe.RefillEntry::handler,
 
             SyringeRefillRecipe.RefillEntry::new
         );

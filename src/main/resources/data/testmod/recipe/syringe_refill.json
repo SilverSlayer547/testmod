@@ -5,9 +5,25 @@
             "ingredient": {
                 "item": "minecraft:red_dye"
             },
-            "substance_stack": {
-                "substance": "testmod:pure_red",
-                "amount": 50.0
+            "handler": {
+                "type": "testmod:fixed",
+                "stack": {
+                    "substance": "testmod:pure_red",
+                    "amount": 50.0,
+                    "data": {}
+                }
+            }
+            
+        },
+
+        {
+            "ingredient": {
+                "item": "minecraft:potion"
+            },
+            "handler": {
+                "type": "testmod:potion",
+                "substance": "testmod:potion",
+                "amount": 250.0
             }
         },
 
@@ -15,9 +31,13 @@
             "ingredient": {
                 "item": "minecraft:blue_dye"
             },
-            "substance_stack": {
-                "substance": "testmod:pure_blue",
-                "amount": 50.0
+            "handler": {
+                "type": "testmod:fixed",
+                "stack": {
+                    "substance": "testmod:pure_blue",
+                    "amount": 50.0,
+                    "data": {}
+                }
             }
         },
 
@@ -25,9 +45,41 @@
             "ingredient": {
                 "item": "minecraft:green_dye"
             },
-            "substance_stack": {
-                "substance": "testmod:pure_green",
-                "amount": 50.0
+            "handler": {
+                "type": "testmod:fixed",
+                "stack": {
+                    "substance": "testmod:pure_green",
+                    "amount": 50.0,
+                    "data": {}
+                }
+            }
+        },
+
+        {
+            "ingredient": {
+                "item": "minecraft:milk_bucket"
+            },
+            "handler": {
+                "type": "testmod:fixed",
+                "stack": {
+                    "substance": "testmod:milk",
+                    "amount": 1000.0,
+                    "data": {}
+                }
+            }
+        },
+
+        {
+            "ingredient": {
+                "item": "minecraft:lava_bucket"
+            },
+            "handler": {
+                "type": "testmod:fixed",
+                "stack": {
+                    "substance": "testmod:lava",
+                    "amount": 1000.0,
+                    "data": {}
+                }
             }
         }
     ]

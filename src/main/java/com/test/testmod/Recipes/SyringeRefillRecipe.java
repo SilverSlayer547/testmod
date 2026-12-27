@@ -2,6 +2,7 @@ package com.test.testmod.Recipes;
 
 import java.util.List;
 
+import com.test.testmod.Abstract.RefillHandler;
 import com.test.testmod.Abstract.SubstanceMixture;
 import com.test.testmod.Abstract.SubstanceStack;
 import com.test.testmod.Items.SyringeItem;
@@ -9,6 +10,7 @@ import com.test.testmod.Registers.Items;
 import com.test.testmod.Registers.RecipeSerializers;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -23,7 +25,7 @@ import net.minecraft.world.level.Level;
 // MixtureHolder recipe implementation
 
 public class SyringeRefillRecipe implements CraftingRecipe {
-    public record RefillEntry(Ingredient ingredient, SubstanceStack stack) {}
+    public record RefillEntry(Ingredient ingredient, RefillHandler handler) {}
     private final List<RefillEntry> refills;
 
     public SyringeRefillRecipe(List<RefillEntry> refills) {
@@ -63,14 +65,19 @@ public class SyringeRefillRecipe implements CraftingRecipe {
         for (int i = 0; i < inputItems.size(); i++) {
             ItemStack thisStack = inputItems.get(i);
             // Check if this item is a syringe
-            if (thisStack.is(Items.SYRINGE.get()))
+            if (thisStack.is(Items.SYRINGE.get())) {
                 // If a syringe was already found, get it outta here (maybe make them balance out in the future)
                 if (foundSyringe) return false;
                 else foundSyringe = true;
-
+            }
             // Check if this item is a valid refill ingredient
-            if (refills.stream().anyMatch(entry -> entry.ingredient().test(thisStack)))
+            else if (refills.stream().anyMatch(entry -> entry.ingredient().test(thisStack))) {
                 foundIngredient = true;
+            }
+            else if (!thisStack.isEmpty()){
+                System.out.println(thisStack);
+                return false;
+            }
         }
 
         // After loop completes
@@ -100,7 +107,9 @@ public class SyringeRefillRecipe implements CraftingRecipe {
             // Accumulate substances
             for (RefillEntry entry : refills) {
                 if (entry.ingredient().test(thisStack)) {
-                    newSubstances = newSubstances.addSubstance(entry.stack());
+                    for (SubstanceStack stack : entry.handler().getSubstanceStacks(thisStack)) {
+                        newSubstances = newSubstances.addSubstance(stack);
+                    }
                     break;
                 }
             }
@@ -108,6 +117,7 @@ public class SyringeRefillRecipe implements CraftingRecipe {
 
         // Scale new substances to remaining capacity if larger than remaining volume
         float volumeRemaining = SyringeItem.getCapacity(result) - SyringeItem.getTotalAmount(result);
+
         if (volumeRemaining < newSubstances.getTotalAmount()) {
             newSubstances = newSubstances.getProportionalAmount(volumeRemaining);
         }
