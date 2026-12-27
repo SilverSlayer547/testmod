@@ -92,7 +92,7 @@ public class SyringeRefillRecipe implements CraftingRecipe {
         for (int i = 0; i < inputItems.size(); i++) {
             ItemStack thisStack = inputItems.get(i);
             // Find syringe and copy for result
-            if (thisStack.is(Items.SYRINGE.get())) result = thisStack.copy();
+            if (thisStack.is(Items.SYRINGE.get())) result = thisStack.copyWithCount(1);
 
             // Accumulate refills
             for (RefillEntry entry : refills) {
