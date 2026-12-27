@@ -1,6 +1,7 @@
 package com.test.testmod;
 
 import com.test.testmod.Registers.RegisterMaster;
+import com.test.testmod.Registers.Substances;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -11,6 +12,8 @@ public class TestMod {
     public static final String MOD_ID = "testmod";
 
     public TestMod(IEventBus modBus, ModContainer container) {
+        modBus.addListener(Substances::createRegistry);
+
         RegisterMaster.register(modBus);
     }
 }
