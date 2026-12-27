@@ -3,7 +3,6 @@ package com.test.testmod.Items;
 import com.test.testmod.TestMod;
 import com.test.testmod.Abstract.SubstanceMixture;
 import com.test.testmod.Registers.DataComponents;
-import com.test.testmod.Registers.Substances;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -86,7 +85,7 @@ public class SyringeItem extends Item {
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return BAR_COLOR;
+        return getContents(stack).getColor();
     }
 
     @Override
@@ -130,7 +129,6 @@ public class SyringeItem extends Item {
         // Early return so only the server runs this method
         if (level.isClientSide()) return;
 
-        //livingEntity.sendSystemMessage(Component.literal("SHCK!"));
         float amountLeft = getTotalAmount(stack);
 
         setContents(stack, getContents(stack).removeProportional(Math.min(amountRemovedPerTick(stack), getTotalAmount(stack))));

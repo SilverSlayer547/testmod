@@ -44,4 +44,19 @@ public class Substances {
         "milk",
         () -> new Substance(0xFDFFF5)
     );
+
+    public static final Holder<Substance> PURE_RED = REGISTER.register(
+        "pure_red",
+        () -> new Substance(0xFF0000)
+    );
+
+    public static final Holder<Substance> PURE_GREEN = REGISTER.register(
+        "pure_green",
+        () -> new Substance(0x00FF00)
+    );
+
+    public static final Holder<Substance> PURE_BLUE = REGISTER.register(
+        "pure_blue",
+        () -> new Substance(0x0000FF)
+    );
 }

@@ -3,23 +3,32 @@
     "refills": [
         {
             "ingredient": {
-                "item": "minecraft:ice"
+                "item": "minecraft:red_dye"
             },
-            "amount": 50.0
+            "substance_stack": {
+                "substance": "testmod:pure_red",
+                "amount": 50.0
+            }
         },
 
         {
             "ingredient": {
-                "item": "minecraft:packed_ice"
+                "item": "minecraft:blue_dye"
             },
-            "amount": 83.0
+            "substance_stack": {
+                "substance": "testmod:pure_blue",
+                "amount": 50.0
+            }
         },
 
         {
             "ingredient": {
-                "item": "minecraft:blue_ice"
+                "item": "minecraft:green_dye"
             },
-            "amount": 250.0
+            "substance_stack": {
+                "substance": "testmod:pure_green",
+                "amount": 50.0
+            }
         }
     ]
 }

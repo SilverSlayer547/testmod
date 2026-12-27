@@ -2,6 +2,8 @@ package com.test.testmod.Recipes;
 
 import java.util.List;
 
+import com.test.testmod.Abstract.SubstanceMixture;
+import com.test.testmod.Abstract.SubstanceStack;
 import com.test.testmod.Items.SyringeItem;
 import com.test.testmod.Registers.Items;
 import com.test.testmod.Registers.RecipeSerializers;
@@ -21,7 +23,7 @@ import net.minecraft.world.level.Level;
 // MixtureHolder recipe implementation
 
 public class SyringeRefillRecipe implements CraftingRecipe {
-    public record RefillEntry(Ingredient ingredient, float amount) {}
+    public record RefillEntry(Ingredient ingredient, SubstanceStack stack) {}
     private final List<RefillEntry> refills;
 
     public SyringeRefillRecipe(List<RefillEntry> refills) {
@@ -85,25 +87,32 @@ public class SyringeRefillRecipe implements CraftingRecipe {
         List<ItemStack> inputItems = input.items();
         
         ItemStack result = new ItemStack(Items.SYRINGE.get());
-        float refillAmount = 0.0f;
         // Step one: find syringe
         // Step two: add refills to it
         
+        SubstanceMixture newSubstances = SubstanceMixture.EMPTY;
+
         for (int i = 0; i < inputItems.size(); i++) {
             ItemStack thisStack = inputItems.get(i);
             // Find syringe and copy for result
             if (thisStack.is(Items.SYRINGE.get())) result = thisStack.copyWithCount(1);
 
-            // Accumulate refills
+            // Accumulate substances
             for (RefillEntry entry : refills) {
                 if (entry.ingredient().test(thisStack)) {
-                    refillAmount += entry.amount();
+                    newSubstances = newSubstances.addSubstance(entry.stack());
                     break;
                 }
             }
         }
 
-        SyringeItem.setAmountClamped(result, SyringeItem.getFluidAmount(result) + refillAmount);
+        // Scale new substances to remaining capacity if larger than remaining volume
+        float volumeRemaining = SyringeItem.getCapacity(result) - SyringeItem.getTotalAmount(result);
+        if (volumeRemaining < newSubstances.getTotalAmount()) {
+            newSubstances = newSubstances.getProportionalAmount(volumeRemaining);
+        }
+
+        SyringeItem.setContents(result, SyringeItem.getContents(result).combine(newSubstances));
 
         return result;
     }

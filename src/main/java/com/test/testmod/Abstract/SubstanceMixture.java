@@ -6,6 +6,7 @@ import java.util.Objects;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.test.testmod.Util;
 import com.test.testmod.Registers.Substances;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -61,6 +62,21 @@ public class SubstanceMixture {
 
     public boolean isEmpty() {
         return contents.isEmpty();
+    }
+
+    public int getColor() {
+        List<Integer> colors = new ArrayList<>();
+        List<Float> amounts = new ArrayList<>();
+        for (SubstanceStack stack : contents) {
+            colors.add(stack.getColor());
+            amounts.add(stack.getAmount());
+        }
+
+        return Util.mixColorsWeighted(colors, amounts);
+    }
+
+    public SubstanceMixture copy() {
+        return new SubstanceMixture(contents);
     }
 
     public SubstanceMixture addSubstance(SubstanceStack stack) {
@@ -140,6 +156,17 @@ public class SubstanceMixture {
         return getProportionalAmount(
             getTotalAmount() - amount
         );
+    }
+
+    public SubstanceMixture combine(SubstanceMixture other) {
+        List<SubstanceStack> substances = other.getContents();
+        SubstanceMixture result = copy();
+
+        for (SubstanceStack stack : substances) {
+            result = result.addSubstance(stack);
+        }
+
+        return result;
     }
 
     @Override
