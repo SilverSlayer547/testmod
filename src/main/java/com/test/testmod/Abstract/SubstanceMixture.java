@@ -3,7 +3,16 @@ package com.test.testmod.Abstract;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+
 public class SubstanceMixture {
+    public static final SubstanceMixture EMPTY = new SubstanceMixture();
+    
     private final List<SubstanceStack> contents;
 
     public SubstanceMixture() {
@@ -15,7 +24,7 @@ public class SubstanceMixture {
     }
 
     public List<SubstanceStack> getContents() {
-        return contents;
+        return List.copyOf(contents);
     }
 
     public float getTotalAmount() {
@@ -100,4 +109,48 @@ public class SubstanceMixture {
 
         return this;
     }
+
+    public SubstanceMixture getProportionalAmount(float amount) {
+        // Eventually add error checking for if amount is invalid
+        
+        // Edge-case McGee's here
+        if (getTotalAmount() == 0 ) return SubstanceMixture.EMPTY;
+        if (amount == 0) return SubstanceMixture.EMPTY;
+
+        float ratio = amount / getTotalAmount();
+        List<SubstanceStack> newContents = new ArrayList<>();
+
+        for (int i = 0; i < contents.size(); i++) {
+            SubstanceStack existing = contents.get(i);
+
+            newContents.add(existing.copyWithAmount(existing.getAmount() * ratio));
+        }
+
+        return new SubstanceMixture(newContents);
+    }
+
+    public SubstanceMixture removeProportional(float amount) {
+        return getProportionalAmount(
+            getTotalAmount() - amount
+        );
+    }
+
+
+    public static final Codec<SubstanceMixture> CODEC = RecordCodecBuilder.create(instance ->
+        instance.group(
+            Codec.list(SubstanceStack.CODEC).fieldOf("contents")
+            .forGetter(SubstanceMixture::getContents)
+
+        ).apply(instance, SubstanceMixture::new)
+    );
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, List<SubstanceStack>> CONTENTS_STREAM_CODEC = ByteBufCodecs.collection(
+        ArrayList::new,
+        SubstanceStack.STREAM_CODEC
+    );
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SubstanceMixture> STREAM_CODEC = CONTENTS_STREAM_CODEC.map(
+        SubstanceMixture::new,
+        SubstanceMixture::getContents
+    );
 }

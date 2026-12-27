@@ -16,7 +16,7 @@ public class Substances {
     public static final ResourceKey<Registry<Substance>> KEY = ResourceKey.createRegistryKey(
             ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "substance")
     );
-    public static final Registry<Substance> REGISTRY = new RegistryBuilder<>(KEY).create();
+    public static final Registry<Substance> REGISTRY = new RegistryBuilder<>(KEY).sync(true).create();
 
     public static void createRegistry(NewRegistryEvent event) {
         event.register(REGISTRY);
