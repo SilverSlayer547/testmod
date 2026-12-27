@@ -17,7 +17,7 @@ public class BlockEntities {
 
 
     public static final Supplier<BlockEntityType<TrugBlockEntity>> TRUG = REGISTER.register(
-        "trug_block_entity",
+        "trug",
         () -> BlockEntityType.Builder.of(
             TrugBlockEntity::new,
             Blocks.TRUG.get()
