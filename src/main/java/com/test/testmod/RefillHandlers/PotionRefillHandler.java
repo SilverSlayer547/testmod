@@ -3,6 +3,7 @@ package com.test.testmod.RefillHandlers;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.google.common.collect.Iterables;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -72,17 +73,19 @@ public class PotionRefillHandler implements RefillHandler {
         
         List<SubstanceStack> result = new ArrayList<>();
 
+        int effectAmount = Iterables.size(contents.getAllEffects());
+
         for (MobEffectInstance effect : contents.getAllEffects()) {
             CompoundTag data = new CompoundTag();
             data.putInt("amplifier", effect.getAmplifier());
-            data.putInt("duration", effect.getDuration());
+            data.putInt("duration", effect.getDuration() * effectAmount);
             data.putString("effect", BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString());
             data.putInt("color", contents.getColor());
 
             result.add(
                 new SubstanceStack(
                     substance,
-                    amount,
+                    amount / (float)effectAmount,
                     data
                 )
             );
