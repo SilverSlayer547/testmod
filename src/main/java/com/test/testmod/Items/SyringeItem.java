@@ -1,5 +1,9 @@
 package com.test.testmod.Items;
 
+import java.util.function.Consumer;
+
+import com.test.testmod.SyringeItemExtensions;
+import com.test.testmod.SyringeRenderer;
 import com.test.testmod.TestMod;
 import com.test.testmod.Abstract.Injectable;
 import com.test.testmod.Abstract.InjectionAttachment;
@@ -9,6 +13,7 @@ import com.test.testmod.Abstract.SubstanceStack;
 import com.test.testmod.Registers.Attachments;
 import com.test.testmod.Registers.DataComponents;
 
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -19,8 +24,14 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 public class SyringeItem extends Item implements Injectable {
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(new SyringeItemExtensions());
+    }
+
     // Time in ticks to inject a full syringe
     public static final Integer MAX_USE_TIME = 100;
     // Color lifted from bundle
@@ -66,11 +77,6 @@ public class SyringeItem extends Item implements Injectable {
 
     protected static float amountInjectedPerTick(ItemStack stack) {
         return getCapacity(stack) / MAX_USE_TIME;
-    }
-
-    @Deprecated
-    public static void setAmountClamped(ItemStack stack, float newAmount) {
-        stack.set(DataComponents.FLUID_AMOUNT.get(), Mth.clamp(newAmount, 0.0f, getCapacity(stack)));
     }
 
     // Methods

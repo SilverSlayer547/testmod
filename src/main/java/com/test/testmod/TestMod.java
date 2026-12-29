@@ -13,6 +13,7 @@ public class TestMod {
 
     public TestMod(IEventBus modBus, ModContainer container) {
         modBus.addListener(Substances::createRegistry);
+        modBus.addListener(RegisterMaster::registerAdditionalModels);
 
         RegisterMaster.register(modBus);
     }

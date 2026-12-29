@@ -1,6 +1,14 @@
 package com.test.testmod.Registers;
 
+import com.test.testmod.SyringeItemExtensions;
+import com.test.testmod.TestMod;
+
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 public class RegisterMaster {
     // Call in main
@@ -14,5 +22,20 @@ public class RegisterMaster {
         CreativeTabs.REGISTER.register(modBus);
         RecipeSerializers.REGISTER.register(modBus);
         Substances.REGISTER.register(modBus);
+    }
+
+    @SubscribeEvent
+    public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(
+            new SyringeItemExtensions(),
+            Items.SYRINGE.get()
+        );
+    }
+
+    @SubscribeEvent
+    public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
+        event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "item/syringe_back")));
+        event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "item/syringe_fluid")));
+        event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "item/syringe_front")));
     }
 }
