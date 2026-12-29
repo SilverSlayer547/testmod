@@ -10,7 +10,6 @@ import com.test.testmod.Registers.Items;
 import com.test.testmod.Registers.RecipeSerializers;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -75,7 +74,6 @@ public class SyringeRefillRecipe implements CraftingRecipe {
                 foundIngredient = true;
             }
             else if (!thisStack.isEmpty()){
-                System.out.println(thisStack);
                 return false;
             }
         }

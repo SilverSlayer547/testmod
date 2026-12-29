@@ -25,4 +25,12 @@ public class Substance {
     public boolean applyEffect(InjectionContext context) {
         return getEffect(context.getStack()).apply(context);
     }
+
+    public boolean mixable(SubstanceStack stack, SubstanceStack other) {
+        return stack.getSubstance().equals(other.getSubstance()) && stack.getData().equals(other.getData());
+    }
+
+    public SubstanceStack mix(SubstanceStack stack, SubstanceStack other) {
+        return stack.copyWithAmount(stack.getAmount() + other.getAmount());
+    }
 }

@@ -87,8 +87,8 @@ public class SubstanceMixture {
             SubstanceStack existing = newContents.get(i);
 
             // If a match is found, combine and return
-            if (existing.equalSubstances(stack)) {
-                newContents.set(i, existing.copyWithAmount(existing.getAmount() + stack.getAmount()));
+            if (existing.mixable(stack)) {
+                newContents.set(i, existing.mix(stack));
                 return new SubstanceMixture(newContents);
             }
         }
@@ -105,7 +105,7 @@ public class SubstanceMixture {
         for (int i = 0; i < newContents.size(); i++) {
             SubstanceStack existing = newContents.get(i);
 
-            if (existing.equalSubstances(stack)) {
+            if (existing.mixable(stack)) {
                 newContents.remove(i);
                 return new SubstanceMixture(newContents);
             }
@@ -120,7 +120,7 @@ public class SubstanceMixture {
         for (int i = 0; i < newContents.size(); i++) {
             SubstanceStack existing = newContents.get(i);
 
-            if (existing.equalSubstances(stack)) {
+            if (existing.mixable(stack)) {
                 if (existing.getAmount() < amount) {
                     newContents.remove(i);
                 } else {

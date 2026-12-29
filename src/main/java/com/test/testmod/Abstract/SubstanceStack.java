@@ -73,8 +73,12 @@ public class SubstanceStack {
         return substance.equals(other.getSubstance()) && amount == other.getAmount() && data.equals(other.getData());
     }
 
-    public boolean equalSubstances(SubstanceStack other) {
-        return substance.equals(other.getSubstance()) && data.equals(other.getData());
+    public boolean mixable(SubstanceStack other) {
+        return substance.value().mixable(this, other);
+    }
+
+    public SubstanceStack mix(SubstanceStack other) {
+        return substance.value().mix(this, other);
     }
 
     @Override
