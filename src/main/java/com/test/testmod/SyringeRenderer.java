@@ -41,8 +41,6 @@ public class SyringeRenderer extends BlockEntityWithoutLevelRenderer {
     public void renderFluidQuad(float clipHeight, BakedQuad quad, PoseStack.Pose pose, VertexConsumer consumer, int color, int packedLight, int packedOverlay) {
         int[] vertices = quad.getVertices();
 
-        // float clipY = 0.5f;
-
         for (int i = 0; i < 4; i++) {
             float x = Float.intBitsToFloat(vertices[i * 8]);
             float y = Float.intBitsToFloat(vertices[i * 8 + 1]);
@@ -56,6 +54,7 @@ public class SyringeRenderer extends BlockEntityWithoutLevelRenderer {
             );
 
             z -= 0.001f * Math.signum(z - 0.5f);
+            // z *= 0.99;
             v = Math.max(v, 1 - clipHeight);
             y = Math.min(y, clipHeight);
             
@@ -76,29 +75,27 @@ public class SyringeRenderer extends BlockEntityWithoutLevelRenderer {
 
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext transform, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
-        BakedModel backModel = Minecraft.getInstance().getModelManager().getModel(BACK_MODEL);
-        BakedModel fluidModel = Minecraft.getInstance().getModelManager().getModel(FLUID_MODEL);
-        BakedModel frontModel = Minecraft.getInstance().getModelManager().getModel(FRONT_MODEL);
-
-        // Lighting.setupForFlatItems();
-
-        poseStack.pushPose();
-        poseStack.translate(0.5f, 0.5f, 0.5f);
+        BakedModel backModel = Minecraft.getInstance().getModelManager().getModel(BACK_MODEL); // Get generated model for back of syringe
+        BakedModel fluidModel = Minecraft.getInstance().getModelManager().getModel(FLUID_MODEL); // Get generated model for syringe fluid
+        BakedModel frontModel = Minecraft.getInstance().getModelManager().getModel(FRONT_MODEL); // Get generated model for front of syringe
 
         ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
-        
-        // Render Back
+
+        poseStack.pushPose();
+        poseStack.translate(0.5f, 0.5f, 0.5f);
+
+        // Render back model
         poseStack.pushPose();
 
+        // Applies appropriate transforms based on camera, handling first and third person
         BakedModel model = ClientHooks.handleCameraTransforms(poseStack, backModel, transform, false);
-        poseStack.translate(0.5f, 0.5f, 0.5f);
-        poseStack.translate(0.0f, 0.0f, -0.5f);
-        poseStack.scale(1.0f, 1.0f, 0.96f);
-        poseStack.translate(0.0f, 0.0f, 0.5f);
-        poseStack.translate(-1.0f, -1.0f, -1.0f);
+        // Move into position
+        poseStack.translate(0.5f, 0.5f, 0.0f); // Move model to origin so scaling is applied correctly
+        poseStack.scale(1.0f, 1.0f, 0.96f); // Flatten back model slightly to avoid z-fighting
+        poseStack.translate(-1.0f, -1.0f, -0.5f); // Move model into final position
         
+        // Recreating function of itemRenderer.render to render the item correctly
         boolean fabulous = Minecraft.useShaderTransparency();
-
         for (BakedModel pass : model.getRenderPasses(stack, fabulous)) {
             for (RenderType renderType : pass.getRenderTypes(stack, fabulous)) {
                 VertexConsumer backConsumer = ItemRenderer.getFoilBufferDirect(bufferSource, renderType, true, stack.hasFoil());
@@ -119,16 +116,22 @@ public class SyringeRenderer extends BlockEntityWithoutLevelRenderer {
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutout(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "textures/item/syringe_fluid.png")));
         // VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutout(fluidModel.getParticleIcon(ModelData.EMPTY).atlasLocation()));
         // VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutout(fluidModel.getQuads(null, null, RandomSource.create(), ModelData.EMPTY, null).get(0).getSprite().contents().name()));
-    
+        // VertexConsumer consumer = bufferSource.getBuffer(RenderType.translucent());
+        // fluidModel.getParticleIcon(ModelData.EMPTY).wrap(consumer);
 
         int fluidColor = stack.getOrDefault(DataComponents.CONTENTS, SubstanceMixture.EMPTY).getColor();
 
-        final float fluid_top = 0.0625f * 4;
-        final float fluid_bottom = 1.0f - 0.0625f * 4;
+        // Range of fluid height
+        final float fluidTop = 0.0625f * 4;
+        final float fluidBottom = 1.0f - 0.0625f * 4;
+
+        // Calculate fill percentage of container
         float fill = stack.getOrDefault(DataComponents.CONTENTS, SubstanceMixture.EMPTY).getTotalAmount() / stack.getOrDefault(DataComponents.FLUID_CAPACITY, 250.0f);
         fill = Mth.clamp(fill, 0.0f, 1.0f);
-        float topVisible = Mth.lerp(fill, fluid_top, fluid_bottom);
+        // Determine clipping height
+        float clipHeight = Mth.lerp(fill, fluidTop, fluidBottom);
 
+        // Render directional fluid quads
         for (Direction direction : Direction.values()) {
             for (BakedQuad quad : fluidModel.getQuads(
                 null,
@@ -137,10 +140,11 @@ public class SyringeRenderer extends BlockEntityWithoutLevelRenderer {
                 ModelData.EMPTY,
                 null
             )) {
-                renderFluidQuad(topVisible, quad, pose, consumer, fluidColor, packedLight, packedOverlay);
+                renderFluidQuad(clipHeight, quad, pose, consumer, fluidColor, packedLight, packedOverlay);
             }
         }
 
+        // Render undirectional fluid quads
         for (BakedQuad quad : fluidModel.getQuads(
             null,
             null,
@@ -148,7 +152,7 @@ public class SyringeRenderer extends BlockEntityWithoutLevelRenderer {
             ModelData.EMPTY,
             null
         )) {
-            renderFluidQuad(topVisible, quad, pose, consumer, fluidColor, packedLight, packedOverlay);
+            renderFluidQuad(clipHeight, quad, pose, consumer, fluidColor, packedLight, packedOverlay);
         }
 
         poseStack.popPose();
@@ -156,7 +160,5 @@ public class SyringeRenderer extends BlockEntityWithoutLevelRenderer {
         // Render Front
         itemRenderer.render(stack, transform, false, poseStack, bufferSource, packedLight, packedOverlay, frontModel);
         poseStack.popPose();
-
-        // Lighting.setupFor3DItems();
     }
 }
