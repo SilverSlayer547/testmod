@@ -113,7 +113,7 @@ public class SyringeRenderer extends BlockEntityWithoutLevelRenderer {
 
         PoseStack.Pose pose = poseStack.last();
 
-        VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutout(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "textures/item/syringe_fluid.png")));
+        VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutout(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "textures/item/syringe_censored_fluid.png")));
         // VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutout(fluidModel.getParticleIcon(ModelData.EMPTY).atlasLocation()));
         // VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutout(fluidModel.getQuads(null, null, RandomSource.create(), ModelData.EMPTY, null).get(0).getSprite().contents().name()));
         // VertexConsumer consumer = bufferSource.getBuffer(RenderType.translucent());
@@ -122,8 +122,8 @@ public class SyringeRenderer extends BlockEntityWithoutLevelRenderer {
         int fluidColor = stack.getOrDefault(DataComponents.CONTENTS, SubstanceMixture.EMPTY).getColor();
 
         // Range of fluid height
-        final float fluidTop = 0.0625f * 4;
-        final float fluidBottom = 1.0f - 0.0625f * 4;
+        final float fluidTop = 0.0625f * 2;
+        final float fluidBottom = 1.0f - 0.0625f * 2;
 
         // Calculate fill percentage of container
         float fill = stack.getOrDefault(DataComponents.CONTENTS, SubstanceMixture.EMPTY).getTotalAmount() / stack.getOrDefault(DataComponents.FLUID_CAPACITY, 250.0f);

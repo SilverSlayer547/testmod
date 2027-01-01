@@ -2,6 +2,7 @@ package com.test.testmod;
 
 import com.test.testmod.Registers.RegisterMaster;
 import com.test.testmod.Registers.Substances;
+import com.test.testmod.Network.Networking;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -14,6 +15,7 @@ public class TestMod {
     public TestMod(IEventBus modBus, ModContainer container) {
         modBus.addListener(Substances::createRegistry);
         modBus.addListener(RegisterMaster::registerAdditionalModels);
+        modBus.addListener(Networking::register);
 
         RegisterMaster.register(modBus);
     }

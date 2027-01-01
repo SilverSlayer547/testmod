@@ -1,5 +1,6 @@
 package com.test.testmod.Substances;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.test.testmod.Util;
@@ -11,6 +12,7 @@ import com.test.testmod.SubstanceEffects.PotionSubstanceEffect;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
 
 public class PotionSubstance extends Substance {
     public PotionSubstance() {
@@ -92,5 +94,13 @@ public class PotionSubstance extends Substance {
 
         // Return final result
         return new SubstanceStack(stack.getSubstance(), finalAmount, resultTag);
+    }
+
+    public MobEffectInstance getProportionalEffect(SubstanceStack stack) {
+        return new MobEffectInstance(
+            BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(stack.getData().getString("effect"))).orElseThrow(),
+            (int)(stack.getData().getInt("duration") * (stack.getAmount() / 250.0f)),
+            stack.getData().getInt("amplifier")
+        );
     }
 }

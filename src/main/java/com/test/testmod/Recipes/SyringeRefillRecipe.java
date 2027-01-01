@@ -120,7 +120,7 @@ public class SyringeRefillRecipe implements CraftingRecipe {
             newSubstances = newSubstances.getProportionalAmount(volumeRemaining);
         }
 
-        SyringeItem.setContents(result, SyringeItem.getContents(result).combine(newSubstances));
+        SyringeItem.setMixture(result, SyringeItem.getMixture(result).combine(newSubstances));
 
         return result;
     }

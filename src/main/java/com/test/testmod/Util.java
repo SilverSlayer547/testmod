@@ -45,4 +45,24 @@ public class Util {
 
         return (finalRed << 16) + (finalGreen << 8) + finalBlue;
     }
+
+    public static int moveColorTowardsGray(int color, float amount) {
+        int finalRed = (color >>> 16) & 0xFF;
+        int finalGreen = (color >>> 8) & 0xFF;
+        int finalBlue = color & 0xFF;
+
+        finalRed -= 128;
+        finalGreen -= 128;
+        finalBlue -= 128;
+
+        finalRed = (int)(finalRed * amount);
+        finalGreen = (int)(finalGreen * amount);
+        finalBlue = (int)(finalBlue * amount);
+
+        finalRed += 128;
+        finalGreen += 128;
+        finalBlue += 128;
+
+        return (finalRed << 16) + (finalGreen << 8) + finalBlue;
+    }
 }

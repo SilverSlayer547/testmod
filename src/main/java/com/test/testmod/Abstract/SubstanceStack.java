@@ -9,6 +9,8 @@ import com.test.testmod.Registers.Substances;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryFixedCodec;
@@ -79,6 +81,14 @@ public class SubstanceStack {
 
     public SubstanceStack mix(SubstanceStack other) {
         return substance.value().mix(this, other);
+    }
+
+    public String getDescriptionId() {
+        return substance.value().getDescriptionId(this);
+    } 
+
+    public MutableComponent getDisplayName() {
+        return substance.value().getDisplayName(this);
     }
 
     @Override

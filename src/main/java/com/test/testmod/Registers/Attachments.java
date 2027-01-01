@@ -1,7 +1,9 @@
 package com.test.testmod.Registers;
 
 import com.test.testmod.TestMod;
-import com.test.testmod.Abstract.InjectionAttachment;
+import com.test.testmod.Attachments.HealthAttachment;
+import com.test.testmod.Attachments.InjectionAttachment;
+import com.test.testmod.Attachments.InjectorAttachment;
 
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -18,5 +20,17 @@ public class Attachments {
         REGISTER.register(
             "injection",
             () -> AttachmentType.builder(InjectionAttachment::new).build()
+        );
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<InjectorAttachment>> INJECTOR =
+        REGISTER.register(
+            "injector",
+            () -> AttachmentType.builder(InjectorAttachment::new).build()
+        );
+    
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<HealthAttachment>> HEALTH = 
+        REGISTER.register(
+            "health",
+            () -> AttachmentType.builder(HealthAttachment::new).build()
         );
 }

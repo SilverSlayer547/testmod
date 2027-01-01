@@ -1,7 +1,11 @@
-package com.test.testmod.Abstract;
+package com.test.testmod.Attachments;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import com.test.testmod.Abstract.InjectionContext;
+import com.test.testmod.Abstract.Substance;
+import com.test.testmod.Abstract.SubstanceStack;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.LivingEntity;

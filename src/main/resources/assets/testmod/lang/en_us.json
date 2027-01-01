@@ -1,15 +1,12 @@
 {
-  "itemGroup.examplemod": "Example Mod Tab",
-  "block.examplemod.example_block": "Example Block",
-
-  "examplemod.configuration.title": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml.title": "Example Mod Configs",
-  "examplemod.configuration.items": "Item List",
-  "examplemod.configuration.logDirtBlock": "Log Dirt Block",
-  "examplemod.configuration.magicNumberIntroduction": "Magic Number Text",
-  "examplemod.configuration.magicNumber": "Magic Number",
-
   "item.testmod.syringe": "Syringe",
-  "item.testmod.empty_syringe": "Empty Syringe"
+  "item.testmod.empty_syringe": "Empty Syringe",
+
+  "substance.testmod.water": "Water",
+  "substance.testmod.lava": "Lava",
+  "substance.testmod.milk": "Milk",
+  "substance.testmod.potion": "Potion",
+  "substance.testmod.pure_red": "Red",
+  "substance.testmod.pure_green": "Green",
+  "substance.testmod.pure_blue": "Blue"
 }
