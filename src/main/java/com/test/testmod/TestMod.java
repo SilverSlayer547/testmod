@@ -1,14 +1,12 @@
 package com.test.testmod;
 
-import com.test.testmod.Registers.RegisterMaster;
-import com.test.testmod.Registers.Substances;
-import com.test.testmod.Network.Networking;
+import com.test.testmod.network.Networking;
+import com.test.testmod.registration.RegisterMaster;
+import com.test.testmod.registration.Substances;
 
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 @Mod("testmod")
 public class TestMod {

@@ -1,4 +1,4 @@
-package com.test.testmod.Health;
+package com.test.testmod.health;
 
 public class BodyPart {
     

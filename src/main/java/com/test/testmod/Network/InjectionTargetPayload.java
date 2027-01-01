@@ -1,10 +1,10 @@
-package com.test.testmod.Network;
+package com.test.testmod.network;
 
 import java.util.UUID;
 
 import com.test.testmod.TestMod;
-import com.test.testmod.Attachments.InjectorAttachment;
-import com.test.testmod.Registers.Attachments;
+import com.test.testmod.common.attachment.InjectorAttachment;
+import com.test.testmod.registration.Attachments;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;

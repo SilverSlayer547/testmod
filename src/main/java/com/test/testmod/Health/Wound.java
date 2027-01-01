@@ -1,6 +1,6 @@
-package com.test.testmod.Health;
+package com.test.testmod.health;
 
-import com.test.testmod.Health.WoundTypes.WoundType;
+import com.test.testmod.health.wound.WoundType;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;

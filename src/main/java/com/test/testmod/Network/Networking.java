@@ -1,4 +1,4 @@
-package com.test.testmod.Network;
+package com.test.testmod.network;
 
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
