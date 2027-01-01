@@ -2,9 +2,9 @@ package com.test.testmod.Recipes;
 
 import java.util.List;
 
-import com.test.testmod.Abstract.RefillHandler;
 import com.test.testmod.Abstract.SubstanceMixture;
 import com.test.testmod.Abstract.SubstanceStack;
+import com.test.testmod.Interfaces.RefillHandler;
 import com.test.testmod.Items.SyringeItem;
 import com.test.testmod.Registers.Items;
 import com.test.testmod.Registers.RecipeSerializers;

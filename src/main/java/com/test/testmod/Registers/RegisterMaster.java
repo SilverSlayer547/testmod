@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 public class RegisterMaster {
@@ -37,5 +38,10 @@ public class RegisterMaster {
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "item/syringe_back")));
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "item/syringe_fluid")));
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "item/syringe_front")));
+    }
+
+    @SubscribeEvent
+    public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
+        event.register(KeyMappings.HEALTH_SCREEN.get());
     }
 }

@@ -81,6 +81,20 @@
                     "data": {}
                 }
             }
+        },
+
+        {
+            "ingredient": {
+                "item": "minecraft:poppy"
+            },
+            "handler": {
+                "type": "testmod:fixed",
+                "stack": {
+                    "substance": "testmod:painkiller",
+                    "amount": 10.0,
+                    "data": {}
+                }
+            }
         }
     ]
 }

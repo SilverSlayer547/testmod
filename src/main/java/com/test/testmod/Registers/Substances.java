@@ -68,4 +68,14 @@ public class Substances {
         "potion",
         () -> new PotionSubstance()
     );
+
+    // Put these notes here for now
+    // Medicine has three values and two rates
+    // Values: 'stored', 'absorbed', 'eliminated'
+    // Rates: 'absorptionRate', 'eliminationRate'
+    // [stored] -absorptionRate-> [absorbed] -eliminationRate-> [eliminated]
+    public static final Holder<Substance> PAINKILLER = REGISTER.register(
+        "painkiller",
+        () -> new Substance(0xF5DB95)
+    );
 }

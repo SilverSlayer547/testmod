@@ -1,6 +1,6 @@
 {
     "parent": "minecraft:item/handheld",
     "textures": {
-        "layer0": "testmod:item/syringe_fluid"
+        "layer0": "testmod:item/syringe_censored_fluid"
     }
 }

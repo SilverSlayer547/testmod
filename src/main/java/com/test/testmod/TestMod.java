@@ -5,8 +5,10 @@ import com.test.testmod.Registers.Substances;
 import com.test.testmod.Network.Networking;
 
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 @Mod("testmod")
 public class TestMod {

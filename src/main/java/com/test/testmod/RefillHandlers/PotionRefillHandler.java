@@ -8,9 +8,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.test.testmod.TestMod;
-import com.test.testmod.Abstract.RefillHandler;
 import com.test.testmod.Abstract.Substance;
 import com.test.testmod.Abstract.SubstanceStack;
+import com.test.testmod.Interfaces.RefillHandler;
 import com.test.testmod.Registers.Substances;
 
 import net.minecraft.core.Holder;

@@ -13,11 +13,11 @@ import com.test.testmod.SyringeItemExtensions;
 import com.test.testmod.SyringeRenderer;
 import com.test.testmod.TestMod;
 import com.test.testmod.Util;
-import com.test.testmod.Abstract.Injectable;
 import com.test.testmod.Abstract.InjectionContext;
 import com.test.testmod.Abstract.SubstanceMixture;
 import com.test.testmod.Abstract.SubstanceStack;
 import com.test.testmod.Attachments.InjectionAttachment;
+import com.test.testmod.Interfaces.Injectable;
 import com.test.testmod.Network.InjectionTargetPayload;
 import com.test.testmod.Registers.Attachments;
 import com.test.testmod.Registers.DataComponents;
@@ -183,7 +183,7 @@ public class SyringeItem extends Item implements Injectable {
                 amountFormatter = new DecimalFormat("0.###");
             } else if (sStack.getAmount() < 100.0f) {
                 amountFormatter = new DecimalFormat("0.##");
-            } else if (sStack.getAmount() < 100.0f) {
+            } else if (sStack.getAmount() < 1000.0f) {
                 amountFormatter = new DecimalFormat("0.#");
             } else {
                 amountFormatter = new DecimalFormat("0");

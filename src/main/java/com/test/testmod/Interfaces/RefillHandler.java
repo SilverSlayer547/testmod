@@ -1,8 +1,9 @@
-package com.test.testmod.Abstract;
+package com.test.testmod.Interfaces;
 
 import java.util.List;
 
 import com.mojang.serialization.Codec;
+import com.test.testmod.Abstract.SubstanceStack;
 import com.test.testmod.RefillHandlers.FixedRefillHandler;
 import com.test.testmod.RefillHandlers.PotionRefillHandler;
 
