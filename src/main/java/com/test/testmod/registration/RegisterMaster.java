@@ -1,7 +1,7 @@
 package com.test.testmod.registration;
 
 import com.test.testmod.TestMod;
-import com.test.testmod.client.KeyMappings;
+import com.test.testmod.client.ClientKeyMappings;
 import com.test.testmod.syringe.client.SyringeItemExtensions;
 
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -39,10 +39,5 @@ public class RegisterMaster {
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "item/syringe_back")));
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "item/syringe_fluid")));
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(TestMod.MOD_ID, "item/syringe_front")));
-    }
-
-    @SubscribeEvent
-    public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
-        event.register(KeyMappings.HEALTH_SCREEN.get());
     }
 }
