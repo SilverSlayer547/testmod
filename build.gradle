@@ -59,6 +59,11 @@ neoForge {
             programArguments.addAll '--quickPlaySingleplayer', 'Chat'
         }
 
+        client2 {
+            client()
+            programArguments.addAll '--username', 'Dev2'
+        }
+
         server {
             server()
             programArgument '--nogui'
